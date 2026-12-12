@@ -8,17 +8,24 @@
 <body>
 
     <h1>ScamShield BD</h1>
-
     <p>Stay Safe, Stay Alert!</p>
 
     <h2>Scam Message Checker</h2>
 
     <form method="POST">
         {% csrf_token %}
-        <textarea name="message" placeholder="Paste your suspicious message here"></textarea>
-        <br>
+
+        <textarea name="message" rows="6" cols="50"
+        placeholder="Paste your suspicious message here">{{ message }}</textarea>
+
+        <br><br>
+
         <button type="submit">Check Message</button>
     </form>
+
+    {% if result %}
+        <h3>Result: {{ result }}</h3>
+    {% endif %}
 
 </body>
 </html>
