@@ -16,15 +16,22 @@
         {% csrf_token %}
 
         <textarea name="message" rows="6" cols="50"
-        placeholder="Paste your suspicious message here">{{ message }}</textarea>
+        placeholder="Paste suspicious message here">{{ message }}</textarea>
 
         <br><br>
-
         <button type="submit">Check Message</button>
     </form>
 
     {% if result %}
-        <h3>Result: {{ result }}</h3>
+        <h2>Risk Level: {{ result }}</h2>
+
+        <h3>Warning Details</h3>
+
+        {% for warning in warnings %}
+            <p>{{ warning }}</p>
+        {% empty %}
+            <p>No suspicious indicators detected.</p>
+        {% endfor %}
     {% endif %}
 
 </body>
