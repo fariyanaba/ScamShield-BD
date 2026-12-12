@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScamShield BD</title>
+</head>
+<body>
+
+    <h1>ScamShield BD</h1>
+
+    <p>Stay Safe, Stay Alert!</p>
+
+    <h2>Scam Message Checker</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <textarea name="message" placeholder="Paste your suspicious message here"></textarea>
+        <br>
+        <button type="submit">Check Message</button>
+    </form>
+
+</body>
+</html>
