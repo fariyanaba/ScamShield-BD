@@ -1,82 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ScamShield BD</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f0f4f8;
-            text-align: center;
-            padding: 40px;
-        }
-
-        .container {
-            background: white;
-            max-width: 600px;
-            margin: auto;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 4px 12px #ccc;
-        }
-
-        textarea {
-            width: 90%;
-            padding: 15px;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-        }
-
-        button {
-            background: #087f5b;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #065f46;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <h1>ScamShield BD</h1>
-    <p>Stay Safe, Stay Alert!</p>
-
-    <h2>Scam Message Checker</h2>
-
-    <form method="POST">
-        {% csrf_token %}
-
-        <textarea name="message" rows="6"
-        placeholder="Paste suspicious message here">{{ message }}</textarea>
-
-        <br><br>
-
-        <button type="submit">Check Message</button>
-    </form>
-
-    {% if result %}
-        <h2>Risk Level: {{ result }}</h2>
-
-        <h3>Warning Details</h3>
-
-        {% for warning in warnings %}
-            <p>{{ warning }}</p>
-        {% empty %}
-            <p>No suspicious indicators detected.</p>
-        {% endfor %}
-    {% endif %}
-
+</form>
+<div class="safety-tips">
+    <h3>Safety Tips</h3>
+    <ul>
+        <li>Never share your OTP or PIN.</li>
+        <li>Do not click unknown links.</li>
+        <li>Verify messages before sending money.</li>
+        <li>Never share your password.</li>
+        <li>Contact official authorities if you suspect fraud.</li>
+    </ul>
 </div>
-
-</body>
-</html>
