@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -90,13 +91,6 @@
             margin-top: 25px;
             color: #666;
         }
-
-        .confidence {
-            font-size: 18px;
-            font-weight: bold;
-            color: #065f46;
-        }
-
     </style>
 </head>
 
@@ -133,31 +127,35 @@
         </form>
 
         {% if result %}
-            <div class="result">
 
-                <h2>Risk Level: {{ result }}</h2>
+        <div class="result">
 
-                <h3>AI Prediction</h3>
+            <h2>Risk Level: {{ result }}</h2>
 
-                <p>
-                    Prediction: {{ prediction }}
-                </p>
+            <h3>AI Prediction</h3>
 
-                <p class="confidence">
-                    AI Confidence: {{ confidence }}%
-                </p>
+            <p>Prediction: {{ prediction }}</p>
 
-                <h3>Warning Details</h3>
+            <p>AI Confidence: {{ confidence }}%</p>
 
-                <div class="warnings">
-                    {% for warning in warnings %}
-                        <p>⚠️ {{ warning }}</p>
-                    {% empty %}
-                        <p>No suspicious indicators detected.</p>
-                    {% endfor %}
-                </div>
+            <h3>Warning Details</h3>
+
+            <div class="warnings">
+
+                {% for warning in warnings %}
+
+                    <p>⚠️ {{ warning }}</p>
+
+                {% empty %}
+
+                    <p>No suspicious indicators detected.</p>
+
+                {% endfor %}
 
             </div>
+
+        </div>
+
         {% endif %}
 
         <div class="safety-tips">
