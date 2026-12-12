@@ -1,11 +1,167 @@
-</form>
-<div class="safety-tips">
-    <h3>Safety Tips</h3>
-    <ul>
-        <li>Never share your OTP or PIN.</li>
-        <li>Do not click unknown links.</li>
-        <li>Verify messages before sending money.</li>
-        <li>Never share your password.</li>
-        <li>Contact official authorities if you suspect fraud.</li>
-    </ul>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ScamShield BD</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            text-align: center;
+            padding: 40px 15px;
+            margin: 0;
+        }
+
+        .navbar {
+            background: #065f46;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .container {
+            background: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px #ccc;
+        }
+
+        textarea {
+            width: 95%;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        button {
+            background: #087f5b;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #065f46;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e6f7f1;
+            border-radius: 10px;
+        }
+
+        .warnings {
+            text-align: left;
+        }
+
+        .safety-tips {
+            margin-top: 30px;
+            padding: 20px;
+            background: #e6f7f1;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        h2 {
+            color: #087f5b;
+        }
+
+        h3 {
+            color: #065f46;
+        }
+
+        ul {
+            line-height: 2;
+        }
+
+        footer {
+            margin-top: 25px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h1>🛡️ ScamShield BD</h1>
+        <p>Stay Safe, Stay Alert!</p>
+    </div>
+
+    <div class="container">
+
+        <h2>Scam Message Checker</h2>
+
+        <p>
+            Check suspicious messages and identify
+            possible scam indicators.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <textarea
+                name="message"
+                rows="6"
+                placeholder="Paste your suspicious message here"
+                required>{{ message }}</textarea>
+
+            <br><br>
+
+            <button type="submit">
+                Check Message
+            </button>
+        </form>
+
+        {% if result %}
+            <div class="result">
+
+                <h2>Risk Level: {{ result }}</h2>
+
+                <h3>Warning Details</h3>
+
+                <div class="warnings">
+                    {% for warning in warnings %}
+                        <p>⚠️ {{ warning }}</p>
+                    {% empty %}
+                        <p>No suspicious indicators detected.</p>
+                    {% endfor %}
+                </div>
+
+            </div>
+        {% endif %}
+
+        <div class="safety-tips">
+
+            <h3>🔐 Safety Tips</h3>
+
+            <ul>
+                <li>Never share your OTP or PIN.</li>
+                <li>Do not click unknown links.</li>
+                <li>Verify messages before sending money.</li>
+                <li>Never share your password.</li>
+                <li>Contact official authorities if you suspect fraud.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>ScamShield BD | Stay Safe, Stay Alert!</p>
+    </footer>
+
+</body>
+</html>
