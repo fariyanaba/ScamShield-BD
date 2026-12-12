@@ -90,6 +90,13 @@
             margin-top: 25px;
             color: #666;
         }
+
+        .confidence {
+            font-size: 18px;
+            font-weight: bold;
+            color: #065f46;
+        }
+
     </style>
 </head>
 
@@ -129,6 +136,16 @@
             <div class="result">
 
                 <h2>Risk Level: {{ result }}</h2>
+
+                <h3>AI Prediction</h3>
+
+                <p>
+                    Prediction: {{ prediction }}
+                </p>
+
+                <p class="confidence">
+                    AI Confidence: {{ confidence }}%
+                </p>
 
                 <h3>Warning Details</h3>
 
