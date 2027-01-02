@@ -3,33 +3,77 @@ def check_scam_rules(message):
     warnings = []
     message = message.lower()
 
-    scam_words = [
-        'otp',
-        'password',
-        'pin',
-        'urgent',
-        'winner',
-        'prize',
-        'free money',
-        'click here',
-        'account blocked',
-        'verify account',
-        'send money',
-        'বিকাশ',
-        'নগদ',
-        'ওটিপি',
-        'পিন',
-        'পুরস্কার',
-        'লটারি',
-        'জরুরি',
-        'টাকা পাঠান'
-    ]
+    scam_patterns = {
+        'OTP request': [
+            'otp',
+            'ওটিপি',
+            'one time password'
+        ],
 
-    for word in scam_words:
-        if word in message:
-            warnings.append(
-                'Suspicious word found: ' + word
-            )
+        'Password request': [
+            'password',
+            'পাসওয়ার্ড'
+        ],
+
+        'PIN request': [
+            'pin',
+            'পিন'
+        ],
+
+        'Urgent message': [
+            'urgent',
+            'immediately',
+            'জরুরি',
+            'এখনই',
+            'তাড়াতাড়ি'
+        ],
+
+        'Prize or lottery offer': [
+            'winner',
+            'prize',
+            'lottery',
+            'পুরস্কার',
+            'লটারি',
+            'জিতেছেন'
+        ],
+
+        'Free money offer': [
+            'free money',
+            'free gift',
+            'ফ্রি টাকা',
+            'ফ্রি উপহার'
+        ],
+
+        'Suspicious account activity': [
+            'account blocked',
+            'account is blocked',
+            'account closed',
+            'account is closed',
+            'verify account',
+            'একাউন্ট বন্ধ',
+            'অ্যাকাউন্ট বন্ধ',
+            'যাচাই করুন'
+        ],
+
+        'Money transfer request': [
+            'send money',
+            'transfer money',
+            'টাকা পাঠান',
+            'টাকা দিন'
+        ]
+    }
+
+    for category, words in scam_patterns.items():
+
+        for word in words:
+
+            if word in message:
+
+                warnings.append(
+                    '⚠️ ' + category + ': ' + word
+                )
+
+                break
 
     suspicious_links = [
         'http://',
@@ -38,10 +82,13 @@ def check_scam_rules(message):
     ]
 
     for link in suspicious_links:
+
         if link in message:
+
             warnings.append(
-                'Suspicious link detected'
+                '⚠️ Suspicious website link detected'
             )
+
             break
 
     return warnings

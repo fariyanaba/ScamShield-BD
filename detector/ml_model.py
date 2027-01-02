@@ -5,50 +5,16 @@ from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.naive_bayes import MultinomialNB
 
+from .dataset import DATASET
+
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, 'scam_model.pkl')
+MODEL_PATH = os.path.join(BASE_DIR, 'scam_model_v2.pkl')
+MODEL_PATH = os.path.join(BASE_DIR, 'scam_model_v3.pkl')
 
 
-# Sample training dataset
-messages = [
-    "Send your OTP to claim your prize",
-    "Your bank account is blocked verify now",
-    "Congratulations you won a lottery",
-    "Click here to get free money",
-    "Send your password immediately",
-    "Urgent send money now",
-    "আপনার ওটিপি পাঠান",
-    "আপনি লটারি জিতেছেন",
-    "পুরস্কার পেতে পিন দিন",
-    "বিকাশে টাকা পাঠান এখনই",
-    "আপনার একাউন্ট বন্ধ হবে",
-    "জরুরি ভিত্তিতে তথ্য দিন",
-
-    "Hello how are you",
-    "I will meet you tomorrow",
-    "Your class starts at 10 AM",
-    "Thank you for your help",
-    "Please send me the assignment",
-    "The meeting is postponed",
-    "আমি ভালো আছি",
-    "কাল তোমার সাথে দেখা হবে",
-    "আজ আমাদের ক্লাস আছে",
-    "ধন্যবাদ তোমাকে",
-    "আমি বাসায় যাচ্ছি",
-    "আগামীকাল পরীক্ষা হবে"
-]
-
-labels = [
-    "Scam", "Scam", "Scam", "Scam",
-    "Scam", "Scam", "Scam", "Scam",
-    "Scam", "Scam", "Scam", "Scam",
-
-    "Legitimate", "Legitimate", "Legitimate",
-    "Legitimate", "Legitimate", "Legitimate",
-    "Legitimate", "Legitimate", "Legitimate",
-    "Legitimate", "Legitimate", "Legitimate"
-]
+messages = [item[0] for item in DATASET]
+labels = [item[1] for item in DATASET]
 
 
 def train_model():

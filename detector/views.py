@@ -19,19 +19,24 @@ def home(request):
 
         if message:
 
-            # Rule-Based Detection
+            # Rule-based detection
             warnings = check_scam_rules(message)
 
-            # Machine Learning Prediction
+            # AI-based detection
             prediction, confidence = predict_scam(message)
 
-            # Final Risk Level
+            # Remove duplicate warnings
+            warnings = list(dict.fromkeys(warnings))
+
+            # Combine AI and rule-based results
             if prediction == 'Scam' and warnings:
                 result = 'High Risk'
 
             elif prediction == 'Scam':
                 result = 'Medium Risk'
-                warnings.append('AI model detected possible scam.')
+                warnings.append(
+                    'AI model detected possible scam.'
+                )
 
             elif len(warnings) >= 2:
                 result = 'High Risk'
@@ -42,7 +47,7 @@ def home(request):
             else:
                 result = 'Low Risk'
 
-            # Save message in database
+            # Save result in database
             ScamMessage.objects.create(
                 message=message,
                 result=result
